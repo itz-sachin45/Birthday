@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Meenu! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --pink: #ff4d9e; --deep-pink: #d6006e; --gold: #ffd700; --gold2: #ffb300;
+    --purple: #9b5de5; --teal: #00d4ff; --bg1: #0d0020;
+    --card-bg: rgba(255,255,255,0.04); --card-border: rgba(255,77,158,0.25);
+    --text-light: #ffd6ec;
+  }
+  body {
+    background: radial-gradient(ellipse at 20% 30%, #2a004a 0%, var(--bg1) 60%),
+                radial-gradient(ellipse at 80% 70%, #001a3a 0%, transparent 60%);
+    background-color: var(--bg1);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh; overflow-x: hidden; cursor: none; user-select: none;
+  }
+  #cursor {
+    position: fixed; width:14px; height:14px; background:var(--pink);
+    border-radius:50%; pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 10px var(--pink),0 0 20px var(--pink);
+  }
+  .sparkle {
+    position:fixed; pointer-events:none; z-index:9998;
+    animation:sparkleFade 0.7s ease-out forwards; font-size:16px;
+  }
+  @keyframes sparkleFade {
+    0%{transform:scale(1) translateY(0);opacity:1}
+    100%{transform:scale(0.2) translateY(-25px);opacity:0}
+  }
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
+  .star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--dur) ease-in-out infinite alternate;}
+  @keyframes twinkle{from{opacity:0.05;transform:scale(0.7)}to{opacity:1;transform:scale(1.3)}}
+  .shoot{position:fixed;height:2px;background:linear-gradient(90deg,white,transparent);border-radius:2px;animation:shoot var(--sh-dur) linear var(--sh-delay) infinite;opacity:0;z-index:1;pointer-events:none;}
+  @keyframes shoot{0%{opacity:0;transform:translateX(0) translateY(0) rotate(var(--sh-angle))}5%{opacity:1}40%{opacity:0;transform:translateX(400px) translateY(200px) rotate(var(--sh-angle))}100%{opacity:0;transform:translateX(400px) translateY(200px) rotate(var(--sh-angle))}}
+  #balloons{position:fixed;inset:0;pointer-events:none;z-index:2;}
+  .balloon{position:absolute;bottom:-140px;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;animation:floatUp var(--spd) ease-in-out infinite;opacity:0.88;}
+  .balloon::before{content:'';position:absolute;top:18%;left:22%;width:28%;height:22%;background:rgba(255,255,255,0.3);border-radius:50%;}
+  .balloon::after{content:'';position:absolute;bottom:-28px;left:50%;width:1.5px;height:30px;background:rgba(255,255,255,0.45);transform:translateX(-50%);}
+  @keyframes floatUp{0%{bottom:-140px;opacity:0;transform:translateX(0) rotate(-6deg) scale(0.9)}8%{opacity:0.88}30%{transform:translateX(18px) rotate(6deg) scale(1)}60%{transform:translateX(-14px) rotate(-4deg) scale(1)}90%{opacity:0.6}100%{bottom:115%;opacity:0;transform:translateX(8px) rotate(3deg) scale(0.9)}}
+  .cf{position:fixed;top:-20px;pointer-events:none;z-index:3;animation:cfFall var(--cd) linear var(--cdl) infinite;border-radius:var(--cr);}
+  @keyframes cfFall{0%{top:-20px;transform:rotate(0deg) translateX(0);opacity:1}100%{top:105vh;transform:rotate(800deg) translateX(var(--cdr));opacity:0}}
+  .page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 16px 80px;position:relative;z-index:10;}
+  .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:32px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:50px 44px 52px;max-width:620px;width:100%;text-align:center;box-shadow:0 0 0 1px rgba(255,77,158,0.1),0 30px 80px rgba(0,0,0,0.5),0 0 60px rgba(255,77,158,0.08) inset;animation:cardIn 1s cubic-bezier(0.22,1,0.36,1) both;}
+  @keyframes cardIn{from{opacity:0;transform:translateY(50px) scale(0.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .cake{font-size:88px;display:block;animation:cakeFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,77,158,0.9));line-height:1;margin-bottom:4px;}
+  @keyframes cakeFloat{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-18px) rotate(3deg) scale(1.08)}}
+  .badge{display:inline-block;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin:14px 0 10px;box-shadow:0 4px 20px rgba(155,93,229,0.4);animation:badgePop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;}
+  @keyframes badgePop{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+  .title-happy{font-family:'Great Vibes',cursive;font-size:clamp(42px,9vw,72px);background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple),var(--teal),var(--gold));background-size:400%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:rainbow 5s linear infinite,fadeSlideDown 0.8s ease 0.2s both;line-height:1.1;}
+  @keyframes rainbow{0%{background-position:0%}100%{background-position:400%}}
+  @keyframes fadeSlideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+  .title-birthday{font-family:'Great Vibes',cursive;font-size:clamp(42px,9vw,72px);color:white;text-shadow:0 0 40px rgba(255,255,255,0.4);animation:fadeSlideDown 0.8s ease 0.35s both;line-height:1;}
+  .name-wrap{margin:16px 0 22px;position:relative;display:inline-block;}
+  .name{font-family:'Great Vibes',cursive;font-size:clamp(64px,16vw,110px);background:linear-gradient(135deg,#ffe566,#ffd700,#ffb300);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 16px rgba(255,215,0,0.55));animation:namePulse 3s ease-in-out infinite,fadeSlideDown 0.9s ease 0.5s both;line-height:1.05;display:block;}
+  @keyframes namePulse{0%,100%{filter:drop-shadow(0 0 16px rgba(255,215,0,0.55))}50%{filter:drop-shadow(0 0 40px rgba(255,215,0,0.9)) drop-shadow(0 0 70px rgba(255,77,158,0.4))}}
+  .divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 0 26px;animation:fadeIn 1s ease 0.7s both;}
+  .dline{flex:1;max-width:80px;height:1px;background:linear-gradient(to right,transparent,var(--pink));}
+  .dline.r{background:linear-gradient(to left,transparent,var(--pink));}
+  .dstar{font-size:18px;}
+  .msg-box{background:linear-gradient(135deg,rgba(255,77,158,0.1) 0%,rgba(155,93,229,0.08) 50%,rgba(0,212,255,0.06) 100%);border:1px solid rgba(255,77,158,0.18);border-radius:20px;padding:28px 30px;animation:fadeIn 1s ease 0.8s both;position:relative;overflow:hidden;}
+  .msg-box::before{content:'❝';position:absolute;top:-10px;left:14px;font-size:60px;color:rgba(255,77,158,0.15);font-family:Georgia,serif;line-height:1;}
+  .msg-line{font-size:16px;color:var(--text-light);line-height:2;font-weight:500;}
+  .msg-line .highlight{color:var(--gold);font-weight:700;font-size:17px;}
+  .msg-line .pink-bold{color:#ff80c0;font-weight:700;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  .emoji-row{font-size:30px;letter-spacing:8px;margin:24px 0;animation:fadeIn 1s ease 1s both;}
+  .emoji-row span{display:inline-block;animation:emojiDance 2s ease-in-out infinite;}
+  .emoji-row span:nth-child(1){animation-delay:0s}.emoji-row span:nth-child(2){animation-delay:.15s}.emoji-row span:nth-child(3){animation-delay:.3s}.emoji-row span:nth-child(4){animation-delay:.45s}.emoji-row span:nth-child(5){animation-delay:.6s}
+  @keyframes emojiDance{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-10px) rotate(-8deg)}75%{transform:translateY(-6px) rotate(8deg)}}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;animation:fadeIn 1s ease 1.2s both;}
+  .btn{padding:14px 32px;border:none;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all 0.22s cubic-bezier(0.34,1.56,0.64,1);letter-spacing:0.5px;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;box-shadow:0 8px 30px rgba(255,77,158,0.4),0 2px 8px rgba(0,0,0,0.3);}
+  .btn-primary:hover{transform:scale(1.1) translateY(-4px);box-shadow:0 16px 40px rgba(255,77,158,0.6),0 4px 12px rgba(0,0,0,0.3);}
+  .btn-secondary{background:rgba(255,255,255,0.07);color:var(--text-light);border:1px solid rgba(255,255,255,0.15);box-shadow:0 4px 16px rgba(0,0,0,0.2);}
+  .btn-secondary:hover{transform:scale(1.07) translateY(-3px);background:rgba(255,255,255,0.12);border-color:rgba(255,77,158,0.4);color:white;}
+  .btn:active{transform:scale(0.97);}
+  .music-note{position:fixed;pointer-events:none;z-index:5;font-size:20px;animation:musicFloat 3s ease-out forwards;opacity:0;}
+  @keyframes musicFloat{0%{opacity:0;transform:translateY(0) scale(0.5) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.2) rotate(15deg)}}
+  .footer{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.22);font-size:12px;z-index:10;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+  .fw-burst{position:fixed;pointer-events:none;z-index:100;}
+  .fw-p{position:absolute;border-radius:50%;animation:fwBurst 0.9s ease-out forwards;}
+  @keyframes fwBurst{0%{transform:translate(0,0) scale(1.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+  .name-ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,215,0,0.3);animation:ringPulse 2.5s ease-out infinite;pointer-events:none;}
+  @keyframes ringPulse{0%{transform:scale(0.9);opacity:0.8}100%{transform:scale(1.6);opacity:0}}
+  #toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,var(--purple),var(--pink));color:white;padding:12px 26px;border-radius:50px;font-size:14px;font-weight:600;z-index:999;opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;box-shadow:0 8px 30px rgba(155,93,229,0.5);pointer-events:none;}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media(max-width:480px){.card{padding:36px 22px 40px;border-radius:24px}.msg-box{padding:20px 18px}.btn{padding:12px 22px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="stars"></div>
+<div id="balloons"></div>
+<div id="confetti-wrap"></div>
+
+<div class="page">
+  <div class="card">
+    <span class="cake">🎂</span>
+    <div class="badge">✨ Special Day ✨</div>
+    <div class="title-happy">Happy</div>
+    <div class="title-birthday">Birthday</div>
+    <div class="name-wrap">
+      <div class="name-ring"></div>
+      <div class="name-ring" style="animation-delay:0.8s"></div>
+      <span class="name">Meenu 🎉</span>
+    </div>
+    <div class="divider">
+      <div class="dline"></div>
+      <span class="dstar">💫</span><span class="dstar">🌸</span><span class="dstar">💫</span>
+      <div class="dline r"></div>
+    </div>
+    <div class="msg-box">
+      <p class="msg-line">
+        Today is a very special day,<br>
+        because it's <span class="highlight">Meenu's</span> birthday! 🥳<br><br>
+        May your life be filled with <span class="pink-bold">joy & laughter</span>,<br>
+        endless <span class="pink-bold">love</span>, and every happiness<br>
+        you truly deserve. 🌟<br><br>
+        <span class="highlight">Lots of prayers and love for you! 💕</span>
+      </p>
+    </div>
+    <div class="emoji-row">
+      <span>🎈</span><span>🌸</span><span>🎁</span><span>🌟</span><span>🎊</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="celebrate()">🎆 Celebrate!</button>
+      <button class="btn btn-secondary" onclick="sendLove()">💌 Send Love</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Made with 💖 for Meenu</div>
+<div id="toast"></div>
+
+<script>
+const cursor = document.getElementById('cursor');
+const sparkleEmojis = ['✨','⭐','💫','🌟','★'];
+let lastSparkle = 0;
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+  const now = Date.now();
+  if (now - lastSparkle > 80) {
+    lastSparkle = now;
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.textContent = sparkleEmojis[Math.floor(Math.random()*sparkleEmojis.length)];
+    sp.style.cssText = `left:${e.clientX-8}px;top:${e.clientY-8}px;`;
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 700);
+  }
+});
+
+const starsEl = document.getElementById('stars');
+for (let i=0;i<150;i++) {
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2.5+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${1.5+Math.random()*3.5}s;animation-delay:${Math.random()*4}s;`;
+  starsEl.appendChild(s);
+}
+
+for (let i=0;i<6;i++) {
+  const sh=document.createElement('div'); sh.className='shoot';
+  const len=80+Math.random()*120;
+  sh.style.cssText=`width:${len}px;top:${Math.random()*55}%;left:${Math.random()*60}%;--sh-dur:${4+Math.random()*4}s;--sh-delay:${Math.random()*6}s;--sh-angle:${-20+Math.random()*10}deg;`;
+  document.body.appendChild(sh);
+}
+
+const bColors=['#ff4d9e','#ffd700','#9b5de5','#ff6b35','#00d4ff','#ff4d6d','#a8ff78'];
+const balEl=document.getElementById('balloons');
+for (let i=0;i<16;i++) {
+  const b=document.createElement('div'); b.className='balloon';
+  const c=bColors[i%bColors.length]; const w=48+Math.random()*28;
+  b.style.cssText=`left:${3+Math.random()*94}%;background:radial-gradient(circle at 35% 35%,${c}dd,${c}88);--spd:${7+Math.random()*9}s;animation-delay:${Math.random()*10}s;width:${w}px;height:${w*1.2}px;box-shadow:inset -6px -6px 14px rgba(0,0,0,0.18),0 0 18px ${c}66;`;
+  balEl.appendChild(b);
+}
+
+const cfEl=document.getElementById('confetti-wrap');
+const cfColors=['#ff4d9e','#ffd700','#9b5de5','#00d4ff','#ff6b35','#fff','#a8ff78'];
+for (let i=0;i<70;i++) {
+  const c=document.createElement('div'); c.className='cf';
+  const col=cfColors[Math.floor(Math.random()*cfColors.length)];
+  const w=6+Math.random()*10, h=6+Math.random()*10;
+  const drift=(Math.random()-0.5)*260;
+  c.style.cssText=`left:${Math.random()*100}%;background:${col};width:${w}px;height:${h}px;--cr:${Math.random()>0.5?'50%':'2px'};--cd:${3+Math.random()*6}s;--cdl:${Math.random()*6}s;--cdr:${drift}px;`;
+  cfEl.appendChild(c);
+}
+
+function celebrate() {
+  const cols=['#ffd700','#ff4d9e','#9b5de5','#00d4ff','#ff6b35','#fff','#a8ff78'];
+  for (let k=0;k<7;k++) {
+    setTimeout(()=>{
+      const burst=document.createElement('div'); burst.className='fw-burst';
+      const x=10+Math.random()*80, y=8+Math.random()*65;
+      burst.style.cssText=`left:${x}vw;top:${y}vh;`;
+      document.body.appendChild(burst);
+      const col=cols[Math.floor(Math.random()*cols.length)];
+      for (let i=0;i<24;i++) {
+        const p=document.createElement('div'); p.className='fw-p';
+        const angle=(i/24)*360, dist=70+Math.random()*80;
+        const rad=angle*Math.PI/180, size=4+Math.random()*5;
+        p.style.cssText=`width:${size}px;height:${size}px;background:${col};--dx:${Math.cos(rad)*dist}px;--dy:${Math.sin(rad)*dist}px;box-shadow:0 0 6px ${col},0 0 12px ${col};animation-duration:${0.7+Math.random()*0.4}s;`;
+        burst.appendChild(p);
+      }
+      setTimeout(()=>burst.remove(),1200);
+    }, k*200);
+  }
+}
+
+const noteEmojis=['🎵','🎶','🎼','♪','♫'];
+function spawnNote() {
+  const note=document.createElement('div'); note.className='music-note';
+  note.textContent=noteEmojis[Math.floor(Math.random()*noteEmojis.length)];
+  const x=10+Math.random()*80;
+  note.style.cssText=`left:${x}%;bottom:${60+Math.random()*20}%;font-size:${16+Math.random()*16}px;animation-duration:${2+Math.random()*2}s;`;
+  document.body.appendChild(note);
+  setTimeout(()=>note.remove(),3000);
+}
+
+function sendLove() {
+  celebrate();
+  for (let i=0;i<5;i++) setTimeout(spawnNote,i*300);
+  showToast('💕 Lots of love sent to Meenu! 🌸');
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+setTimeout(celebrate, 600);
+setInterval(celebrate, 6000);
+setInterval(spawnNote, 1800);
+</script>
+</body>
+</html>
